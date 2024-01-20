@@ -7,11 +7,12 @@ Here are some possibilities you can do with plugins:
 - Block connections based on certain factors you decide.
 - And pretty much anything that happens when the player logs in.
 
-Here are the information pages regarding the use of plugins with TransferProxy:
+A demo plugin using Gradle is available [**HERE**](https://github.com/Darkkraft/TransferProxy-Demo-plugin).
+
+# Gradle/Maven Dependency
 
 If you want to import TransferProxy API as a dependency for gradle or maven, here is how to do it:
 
-# Gradle/Maven Dependency
 ## Gradle:
 Repository:
 ```gradle
