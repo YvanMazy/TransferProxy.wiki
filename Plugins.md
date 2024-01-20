@@ -1,3 +1,4 @@
+# Overview
 Plugins are jar files that you place in the `plugins` folder. They are automatically started when the server starts. Overall, it is thanks to this that you will be able to configure the redirection rules and configure the proxy that you wish.
 
 Here are some possibilities you can do with plugins:
@@ -8,4 +9,39 @@ Here are some possibilities you can do with plugins:
 
 Here are the information pages regarding the use of plugins with TransferProxy:
 
-_TODO_
+If you want to import TransferProxy API as a dependency for gradle or maven, here is how to do it:
+
+# Gradle/Maven Dependency
+## Gradle:
+Repository:
+```gradle
+repositories {
+    mavenCentral()
+    maven { url 'https://jitpack.io' }
+}
+```
+Dependency:
+```gradle
+compileOnly 'com.github.Darkkraft.TransferProxy:api:<VERSION>'
+```
+## Maven:
+Repository:
+```xml
+<repository>
+    <id>jitpack.io</id>
+    <url>https://jitpack.io</url>
+</repository>
+```
+Dependency:
+```xml
+<dependency>
+    <groupId>com.github.Darkkraft.TransferProxy</groupId>
+    <artifactId>api</artifactId>
+    <version><VERSION></version>
+</dependency>
+```
+
+It is also possible to import TransferProxy with these implementations by replacing `api` with `core`.
+Replace <VERSION> with the version you are using.
+
+The latest version is: ![Release](https://jitpack.io/v/Darkkraft/TransferProxy.svg)
