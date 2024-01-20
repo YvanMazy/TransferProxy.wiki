@@ -13,7 +13,7 @@ A demo plugin using Gradle is available [**HERE**](https://github.com/Darkkraft/
 
 If you want to import TransferProxy API as a dependency for gradle or maven, here is how to do it:
 
-## Gradle:
+## Gradle
 Repository:
 ```gradle
 repositories {
@@ -25,7 +25,7 @@ Dependency:
 ```gradle
 compileOnly 'com.github.Darkkraft.TransferProxy:api:<VERSION>'
 ```
-## Maven:
+## Maven
 Repository:
 ```xml
 <repository>
