@@ -46,3 +46,37 @@ It is also possible to import TransferProxy with these implementations by replac
 Replace <VERSION> with the version you are using.
 
 The latest version is: ![Release](https://jitpack.io/v/Darkkraft/TransferProxy.svg)
+
+# How to develop a plugin?
+
+The first step is to create a `plugin.yml` file in your project's resource files. The plugin.yml must respect the following format:
+
+```yml
+name: DemoPlugin
+author: Darkkraft
+version: 1.0
+description: This is a demo plugin.
+main: be.darkkraft.demoplugin.DemoPlugin
+```
+
+Then create the main class, indicate in the plugin.yml. This class must implements `be.darkkraft.transferproxy.api.plugin.Plugin`.
+Here is an example of a main class:
+```java
+public final class DemoPlugin implements Plugin {
+
+    @Override
+    public void onEnable() {
+    }
+
+    @Override
+    public void onDisable() {
+    }
+
+}
+```
+
+Now you can configure the `LoginHandler` which allows you to manage transfer rules or the `StatusHandler` which allows you to manage MOTD for example.
+```java
+this.getProxy().getModuleManager().setLoginHandler(connection -> connection.transfer("lobby.my-server.com", 25565));
+```
+_This code automatically sends all players to the `lobby.my-server.com` server._
