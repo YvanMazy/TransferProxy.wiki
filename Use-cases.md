@@ -8,6 +8,8 @@ Transfer packets can therefore replace basic proxies like BungeeCord or Velocity
 
 Also, when there is a lot of traffic on a server network, it can have a significant resource cost. Heavy activity on BungeeCord consumes a lot of CPU. Using transfer packets can allow unlimited activity provided that the servers and server network infrastructure allow it.
 
+A notable advantage is that it is possible to restart the proxy at any time without disturbing the players.
+
 ## What are the disadvantages ?
 
 Firstly, transfer packets are only available from 1.20.5 which makes the technology unusable on servers that want to keep support for old versions.
