@@ -77,6 +77,6 @@ public final class DemoPlugin implements Plugin {
 
 Now you can configure the `LoginHandler` which allows you to manage transfer rules or the `StatusHandler` which allows you to manage MOTD for example.
 ```java
-this.getProxy().getModuleManager().setLoginHandler(connection -> connection.transfer("lobby.my-server.com", 25565));
+this.getProxy().getModuleManager().<ReadyListener>setListener(EventType.READY, connection -> connection.transfer("lobby.my-server.com", 25565));
 ```
 _This code automatically sends all players to the `lobby.my-server.com` server._
