@@ -79,9 +79,10 @@ public final class DemoPlugin implements Plugin {
 
 When the connection changes state, an event is called. It is possible to intercept this event to act on it. You can find the list of events in the [EventType](https://github.com/Darkkraft/TransferProxy/blob/master/api/src/main/java/be/darkkraft/transferproxy/api/event/EventType.java) enum.
 
-- **PRE_LOGIN**: Call when a connection begins the `LOGIN` state. It may be interesting to use it when you need to retrieve or set cookies as soon as possible.
-- **STATUS**: Call when a connection requests status. This is the event we use when we want to configure the motd.
-- **READY**: Call when a connection is ready to transfer. All information is retrieved when this event is called.
+- **HANDSHAKE**: Called when a new connection is initiated. This is the first event, it is possible to disconnect the connection.
+- **PRE_LOGIN**: Called when a connection begins the `LOGIN` state. It may be interesting to use it when you need to retrieve or set cookies as soon as possible.
+- **STATUS**: Called when a connection requests status. This is the event we use when we want to configure the motd.
+- **READY**: Called when a connection is ready to transfer. All information is retrieved when this event is called.
 
 To listen to an event you must access `ModuleManager`. You can get a ModuleManager instance from the `TransferProxy` instance.
 From anywhere with
