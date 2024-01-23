@@ -75,8 +75,67 @@ public final class DemoPlugin implements Plugin {
 }
 ```
 
-Now you can configure the `LoginHandler` which allows you to manage transfer rules or the `StatusHandler` which allows you to manage MOTD for example.
+# Events API
+
+When the connection changes state, an event is called. It is possible to intercept this event to act on it. You can find the list of events in the [EventType](https://github.com/Darkkraft/TransferProxy/blob/master/api/src/main/java/be/darkkraft/transferproxy/api/event/EventType.java) enum.
+
+- **PRE_LOGIN**: Call when a connection begins the `LOGIN` state. It may be interesting to use it when you need to retrieve or set cookies as soon as possible.
+- **STATUS**: Call when a connection requests status. This is the event we use when we want to configure the motd.
+- **READY**: Call when a connection is ready to transfer. All information is retrieved when this event is called.
+
+To listen to an event you must access `ModuleManager`. You can get a ModuleManager instance from the `TransferProxy` instance.
+From anywhere with
+```java
+TransferProxy.getInstance().getModuleManager()
+```
+Or from the `Plugin` class with
+```java
+this.getProxy().getModuleManager()
+```
+
+Here is a usage example to set a listener on the **READY** event.
 ```java
 this.getProxy().getModuleManager().<ReadyListener>setListener(EventType.READY, connection -> connection.transfer("lobby.my-server.com", 25565));
 ```
-_This code automatically sends all players to the `lobby.my-server.com` server._
+Here is a usage example to set a listener on the **STATUS** event.
+```java
+this.getProxy().getModuleManager().<StatusListener>setListener(EventType.STATUS,
+        new CachedStatusListener(StatusResponse.builder()
+                .name("TransferProxy")
+                .description(Component.text("My super message", NamedTextColor.GREEN))
+                .build()));
+```
+Here is a usage example to set a listener on the **PRE_LOGIN** event.
+```java
+this.getProxy().getModuleManager().<PreLoginListener>setListener(EventType.PRE_LOGIN, event -> {
+    event.setCanSendSuccessPacket(false);
+    this.executor.execute(() -> {
+        // Do something asynchronously like fetch cookie
+        event.getConnection().sendLoginSuccess(event.getUUID(), event.getUsername());
+    });
+});
+```
+
+# Cookies API
+
+Along with transfer packets, Minecraft added **cookie packets**. It is a system that allows you to ask clients to store information within a limit of `5 kiB`.
+
+This information can be retrieved at any time and is retained between servers until the player logs out. So this is **not** persistent data.
+
+**Warning**: It is technically possible for the client to lie and respond to the servers with falsified information. Please keep in mind that the data sent by the client may be false. If it is important information, it is best to think about a system to verify the integrity of the data.
+
+Cookie keys are namespaced keys. That is to say that they are always in the following format: `namespace:key`
+For example : `minecraft:super_cookie`
+
+Here are some code examples:
+
+```java
+PlayerConnection connection = null; // Replaced by a PlayerConnection instance
+
+// Store a cookie with a message
+connection.storeCookie("transferproxy:my_cookie", "my message".getBytes());
+
+// Fetch a cookie, convert the bytes to a String and display it in the console.
+connection.fetchCookie("transferproxy:my_cookie").thenApply(String::new).thenAccept(System.out::println);
+```
+_Please note, in this example, the data is not encrypted._
