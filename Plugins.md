@@ -124,6 +124,7 @@ Along with transfer packets, Minecraft added **cookie packets**. It is a system 
 This information can be retrieved at any time and is retained between servers until the player logs out. So this is **not** persistent data.
 
 **Warning**: It is technically possible for the client to lie and respond to the servers with falsified information. Please keep in mind that the data sent by the client may be false. If it is important information, it is best to think about a system to verify the integrity of the data.
+A demo plugin that uses [JWT](https://fr.wikipedia.org/wiki/JSON_Web_Token) and [SHA-256](https://fr.wikipedia.org/wiki/SHA-2#SHA-256) to encrypt messages is available [here](https://github.com/Darkkraft/TransferProxy-Demo-plugin/tree/master/jwt-example).
 
 Cookie keys are namespaced keys. That is to say that they are always in the following format: `namespace:key`
 For example : `minecraft:super_cookie`
