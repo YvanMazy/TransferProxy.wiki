@@ -7,7 +7,7 @@ Here are some possibilities you can do with plugins:
 - Block connections based on certain factors you decide.
 - And pretty much anything that happens when the player logs in.
 
-A demo plugin using Gradle is available [**HERE**](https://github.com/Darkkraft/TransferProxy-Demo-plugin).
+Demo plugins using Gradle are available [**HERE**](https://github.com/Darkkraft/TransferProxy-Demo-plugin).
 
 # Gradle/Maven Dependency
 
@@ -114,6 +114,15 @@ this.getProxy().getModuleManager().<PreLoginListener>setListener(EventType.PRE_L
         // Do something asynchronously like fetch cookie
         event.getConnection().sendLoginSuccess(event.getUUID(), event.getUsername());
     });
+});
+```
+Here is a usage example to set a listener on the **HANDSHAKE** event.
+```java
+this.getModuleManager().<HandshakeListener>setListener(EventType.HANDSHAKE, connection -> {
+    if (connection.getChannel().remoteAddress() instanceof final InetSocketAddress address &&
+            isBlacklisted(address.getAddress().getHostAddress())) {
+        connection.disconnect(Component.text("You are blacklisted", NamedTextColor.RED));
+    }
 });
 ```
 
