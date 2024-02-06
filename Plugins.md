@@ -84,23 +84,23 @@ When the connection changes state, an event is called. It is possible to interce
 - **STATUS**: Called when a connection requests status. This is the event we use when we want to configure the motd.
 - **READY**: Called when a connection is ready to transfer. All information is retrieved when this event is called.
 
-To listen to an event you must access `ModuleManager`. You can get a ModuleManager instance from the `TransferProxy` instance.
+To listen to an event you must access `EventManager`. You can get a EventManager instance from the `ModuleManager` instance.
 From anywhere with
 ```java
-TransferProxy.getInstance().getModuleManager()
+TransferProxy.getInstance().getModuleManager().getEventManager()
 ```
 Or from the `Plugin` class with
 ```java
-this.getProxy().getModuleManager()
+this.getEventManager()
 ```
 
 Here is a usage example to set a listener on the **READY** event.
 ```java
-this.getProxy().getModuleManager().<ReadyListener>setListener(EventType.READY, connection -> connection.transfer("lobby.my-server.com", 25565));
+this.getEventManager().<ReadyListener>addListener(EventType.READY, connection -> connection.transfer("lobby.my-server.com", 25565));
 ```
 Here is a usage example to set a listener on the **STATUS** event.
 ```java
-this.getProxy().getModuleManager().<StatusListener>setListener(EventType.STATUS,
+this.getEventManager().<StatusListener>addListener(EventType.STATUS,
         new CachedStatusListener(StatusResponse.builder()
                 .name("TransferProxy")
                 .description(Component.text("My super message", NamedTextColor.GREEN))
@@ -108,7 +108,7 @@ this.getProxy().getModuleManager().<StatusListener>setListener(EventType.STATUS,
 ```
 Here is a usage example to set a listener on the **PRE_LOGIN** event.
 ```java
-this.getProxy().getModuleManager().<PreLoginListener>setListener(EventType.PRE_LOGIN, event -> {
+this.getEventManager().<PreLoginListener>addListener(EventType.PRE_LOGIN, event -> {
     event.setCanSendSuccessPacket(false);
     this.executor.execute(() -> {
         // Do something asynchronously like fetch cookie
@@ -118,7 +118,7 @@ this.getProxy().getModuleManager().<PreLoginListener>setListener(EventType.PRE_L
 ```
 Here is a usage example to set a listener on the **HANDSHAKE** event.
 ```java
-this.getModuleManager().<HandshakeListener>setListener(EventType.HANDSHAKE, connection -> {
+this.getEventManager().<HandshakeListener>addListener(EventType.HANDSHAKE, connection -> {
     if (connection.getChannel().remoteAddress() instanceof final InetSocketAddress address &&
             isBlacklisted(address.getAddress().getHostAddress())) {
         connection.disconnect(Component.text("You are blacklisted", NamedTextColor.RED));
