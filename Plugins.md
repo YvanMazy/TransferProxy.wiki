@@ -7,7 +7,7 @@ Here are some possibilities you can do with plugins:
 - Block connections based on certain factors you decide.
 - And pretty much anything that happens when the player logs in.
 
-Demo plugins using Gradle are available [**HERE**](https://github.com/Darkkraft/TransferProxy-Demo-plugin).
+Demo plugins using Gradle are available [**HERE**](https://github.com/YvanMazy/TransferProxy-Demo-plugin).
 
 # Gradle/Maven Dependency
 
@@ -23,7 +23,7 @@ repositories {
 ```
 Dependency:
 ```gradle
-compileOnly 'com.github.Darkkraft.TransferProxy:api:<VERSION>'
+compileOnly 'com.github.YvanMazy.TransferProxy:api:<VERSION>'
 ```
 ## Maven
 Repository:
@@ -36,7 +36,7 @@ Repository:
 Dependency:
 ```xml
 <dependency>
-    <groupId>com.github.Darkkraft.TransferProxy</groupId>
+    <groupId>com.github.YvanMazy.TransferProxy</groupId>
     <artifactId>api</artifactId>
     <version><VERSION></version>
 </dependency>
@@ -45,7 +45,7 @@ Dependency:
 It is also possible to import TransferProxy with these implementations by replacing `api` with `core`.
 Replace <VERSION> with the version you are using.
 
-The latest version is: ![Release](https://jitpack.io/v/Darkkraft/TransferProxy.svg)
+The latest version is: ![Release](https://jitpack.io/v/YvanMazy/TransferProxy.svg)
 
 # How to develop a plugin?
 
@@ -53,13 +53,13 @@ The first step is to create a `plugin.yml` file in your project's resource files
 
 ```yml
 name: DemoPlugin
-author: Darkkraft
+author: YvanMazy
 version: 1.0
 description: This is a demo plugin.
-main: be.darkkraft.demoplugin.DemoPlugin
+main: be.yvanmazy.demoplugin.DemoPlugin
 ```
 
-Then create the main class, indicate in the plugin.yml. This class must implements `be.darkkraft.transferproxy.api.plugin.Plugin`.
+Then create the main class, indicate in the plugin.yml. This class must implements `be.yvanmazy.transferproxy.api.plugin.Plugin`.
 Here is an example of a main class:
 ```java
 public final class DemoPlugin implements Plugin {
@@ -77,7 +77,7 @@ public final class DemoPlugin implements Plugin {
 
 # Events API
 
-When the connection changes state, an event is called. It is possible to intercept this event to act on it. You can find the list of events in the [EventType](https://github.com/Darkkraft/TransferProxy/blob/master/api/src/main/java/be/darkkraft/transferproxy/api/event/EventType.java) enum.
+When the connection changes state, an event is called. It is possible to intercept this event to act on it. You can find the list of events in the [EventType](https://github.com/YvanMazy/TransferProxy/blob/master/api/src/main/java/net/transferproxy/api/event/EventType.java) enum.
 
 - **HANDSHAKE**: Called when a new connection is initiated. This is the first event, it is possible to disconnect the connection.
 - **PRE_LOGIN**: Called when a connection begins the `LOGIN` state. It may be interesting to use it when you need to retrieve or set cookies as soon as possible.
@@ -133,7 +133,7 @@ Along with transfer packets, Minecraft added **cookie packets**. It is a system 
 This information can be retrieved at any time and is retained between servers until the player logs out. So this is **not** persistent data.
 
 **Warning**: It is technically possible for the client to lie and respond to the servers with falsified information. Please keep in mind that the data sent by the client may be false. If it is important information, it is best to think about a system to verify the integrity of the data.
-A demo plugin that uses [JWT](https://fr.wikipedia.org/wiki/JSON_Web_Token) and [SHA-256](https://fr.wikipedia.org/wiki/SHA-2#SHA-256) to encrypt messages is available [here](https://github.com/Darkkraft/TransferProxy-Demo-plugin/tree/master/jwt-example).
+A demo plugin that uses [JWT](https://fr.wikipedia.org/wiki/JSON_Web_Token) and [SHA-256](https://fr.wikipedia.org/wiki/SHA-2#SHA-256) to encrypt messages is available [here](https://github.com/YvanMazy/TransferProxy-Demo-plugin/tree/master/jwt-example).
 
 Cookie keys are namespaced keys. That is to say that they are always in the following format: `namespace:key`
 For example : `minecraft:super_cookie`
