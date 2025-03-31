@@ -11,7 +11,7 @@ _If you need information and can't find it here, you can create an issue._
 
 Here you will find all the official TransferProxy plugins. If you need the particular system, you will have to develop it yourself, a `Plugins` section is available on the wiki.
 
-All official plugins can be downloaded in the same place, in the [official repository actions](https://github.com/YvanMazy/TransferProxy-Demo-plugin/actions). Simply click on the version you want and then click on “Plugins” a little further down.
+All official plugins can be downloaded in the same place, in the [official repository releases](https://github.com/YvanMazy/TransferProxy-Demo-plugin/releases).
 
 ### One-Server
 This plugin allows you to redirect all players to a **single** server. In principle, there is no point since it is simpler to connect directly to the target server. This plugin is however available for testing purposes.
